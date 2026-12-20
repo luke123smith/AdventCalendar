@@ -4,21 +4,47 @@
 <meta charset="utf-8">
 <title>Advent Calendar</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&display=swap">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;min-height:100%;background:#0c2620;color:#f4f7f5;font-family:"Trebuchet MS",Helvetica,Arial,sans-serif;-webkit-user-select:none;user-select:none}
 body{background:#0c2620 radial-gradient(ellipse at 50% 0%,#17463a 0%,#0c2620 70%) no-repeat fixed}
 #snow{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:0}
 #app{position:relative;z-index:1;max-width:1500px;margin:0 auto;padding:1.4vh 2.4vw 1vh}
-h1{font-family:Georgia,"Times New Roman",serif;font-weight:normal;font-size:4.6vmin;margin:0;letter-spacing:.02em;color:#f4f7f5}
-.top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.count{font-size:2.3vmin;color:#d9a441;margin-top:.4vh}
-.lights{display:flex;align-items:center;background:rgba(0,0,0,.28);border:2px solid #d9a441;border-radius:14px;padding:1vmin 1.4vmin}
-.lights .lbl{font-size:2.1vmin;margin-right:1.4vmin;color:#f4f7f5}
-.lights .state{font-size:1.7vmin;color:#a9c4ba;margin-left:1.2vmin;min-width:12vmin}
+.titlerow{display:flex;align-items:center;font-size:5.6vmin}
+.cane{width:.57em;height:1.1em;flex:none}
+.cane.l{margin-right:.25em}
+.cane.r{margin-left:.25em;-webkit-transform:scaleX(-1);transform:scaleX(-1)}
+h1{font-family:"Fredoka","Arial Rounded MT Bold","Trebuchet MS",Arial,sans-serif;font-weight:700;font-size:1em;margin:0;letter-spacing:.03em;line-height:1.15;white-space:nowrap;color:#fff;-webkit-text-stroke:.025em #a3111f;text-shadow:0 .05em 0 #6b0d17,0 0 .3em rgba(255,80,90,.45)}
+@supports (-webkit-background-clip:text){h1{background:linear-gradient(to bottom,rgba(255,255,255,.45) 0,rgba(255,255,255,0) 45%,rgba(0,0,0,.12) 100%),repeating-linear-gradient(-50deg,#fff 0,#fff .17em,#d8162b .17em,#d8162b .29em,#fff .29em,#fff .34em,#d8162b .34em,#d8162b .375em,#fff .375em,#fff .45em);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;-webkit-filter:drop-shadow(0 .05em 0 #6b0d17) drop-shadow(0 0 .2em rgba(255,255,255,.25));filter:drop-shadow(0 .05em 0 #6b0d17) drop-shadow(0 0 .2em rgba(255,255,255,.25))}}
+.top{display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap}
+.left{flex:1;min-width:0}
+.right{flex:none;margin-left:2vmin}
+.count{text-align:center;line-height:1;color:#ffe9a8}
+.count .big{font-family:Georgia,"Times New Roman",serif;font-weight:bold;font-size:10vmin;color:#fff4c9;text-shadow:0 0 .12em #ffd166,0 0 .35em #ffb02e,0 0 .8em rgba(255,120,40,.75);-webkit-animation:glow 3.2s ease-in-out infinite;animation:glow 3.2s ease-in-out infinite}
+.count .big.words{font-size:5.6vmin}
+.count .lab{font-size:2.3vmin;color:#ffd166;margin-top:.6vmin;text-shadow:0 0 .5em rgba(255,180,50,.7)}
+.lightbox{position:relative;padding:5vmin 6vmin}
+.lightbox .wire{position:absolute;left:3.4vmin;right:3.4vmin;top:3.4vmin;bottom:3.4vmin;border:.35vmin solid #1e5a3e;border-radius:1.2vmin}
+.lamp{position:absolute;width:1.8vmin;-webkit-transform-origin:50% 0;transform-origin:50% 0}
+.lamp .cap{display:block;width:1vmin;height:.9vmin;margin:0 auto;border-radius:.2vmin .2vmin .1vmin .1vmin;background:linear-gradient(to right,#3a4a42,#8a9c91,#3a4a42)}
+.lamp .glass{display:block;width:1.8vmin;height:2.5vmin;border-radius:50% 50% 50% 50% / 42% 42% 58% 58%;-webkit-animation:twinkle 2.6s ease-in-out infinite;animation:twinkle 2.6s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.62}}
+@media (prefers-reduced-motion:reduce){.lamp .glass{-webkit-animation:none;animation:none}}
+@keyframes glow{0%,100%{text-shadow:0 0 .1em #ffd166,0 0 .3em #ffb02e,0 0 .6em rgba(255,120,40,.6)}50%{text-shadow:0 0 .14em #ffe08a,0 0 .45em #ffb02e,0 0 1em rgba(255,120,40,.95)}}
+.lights{display:flex;align-items:center;flex-wrap:wrap;margin-top:1.2vmin}
+.lights .state{width:100%;font-size:1.7vmin;color:#a9c4ba;margin-top:.7vmin}
 .btn{border:0;border-radius:10px;font-family:inherit;font-size:2.6vmin;font-weight:bold;padding:1.5vmin 3vmin;margin-right:1vmin;cursor:pointer;color:#0c2620;background:#d9a441}
 .btn.off{background:#3a5a50;color:#f4f7f5}
 .btn:active{-webkit-transform:scale(.96);transform:scale(.96)}
+.btn.bulb{font-size:2.5vmin;padding:1.5vmin 3.2vmin;border-radius:40px;border:3px solid rgba(255,255,255,.6);margin:0 1.4vmin 0 0;color:#fff;background:linear-gradient(#3fd16f,#168a42);box-shadow:0 .5vmin 0 #0d5a2a,0 0 1.2vmin rgba(70,220,120,.5);text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.btn.bulb.night{background:linear-gradient(#ff6070,#c4182b);box-shadow:0 .5vmin 0 #7d0f1c,0 0 1.2vmin rgba(255,90,100,.5)}
+.btn.bulb:active{-webkit-transform:translateY(.4vmin);transform:translateY(.4vmin);box-shadow:0 .1vmin 0 #0d5a2a}
+.btn.bulb.night:active{box-shadow:0 .1vmin 0 #7d0f1c}
+.btn.bulb.lit{-webkit-animation:pulse 1.8s ease-in-out infinite;animation:pulse 1.8s ease-in-out infinite}
+.btn.bulb.night.lit{-webkit-animation:pulsen 1.8s ease-in-out infinite;animation:pulsen 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 .5vmin 0 #0d5a2a,0 0 1.6vmin 2px rgba(80,235,130,.7)}50%{box-shadow:0 .5vmin 0 #0d5a2a,0 0 3.6vmin 8px rgba(80,235,130,.95)}}
+@keyframes pulsen{0%,100%{box-shadow:0 .5vmin 0 #7d0f1c,0 0 1.6vmin 2px rgba(255,100,110,.7)}50%{box-shadow:0 .5vmin 0 #7d0f1c,0 0 3.6vmin 8px rgba(255,100,110,.95)}}
 .grid{display:flex;flex-wrap:wrap;margin:1.2vh -.6vmin 0;font-size:100px}
 .cell{width:16.6666%;height:150px;padding:.6vmin}
 .door{position:relative;width:100%;height:100%;border-radius:10px 10px 4px 4px;cursor:pointer;background:#b3202f;border:3px solid #7d1220;box-shadow:inset 0 0 0 4px rgba(255,255,255,.07)}
@@ -59,16 +85,15 @@ h1{font-family:Georgia,"Times New Roman",serif;font-weight:normal;font-size:4.6v
 <canvas id="snow"></canvas>
 <div id="app">
   <div class="top">
-    <div>
-      <h1>Advent Calendar</h1>
-      <div class="count" id="count"></div>
+    <div class="left">
+      <div class="titlerow"><svg class="cane l" viewBox="0 0 24 46" aria-hidden="true"><path d="M7 42V13a6 6 0 0 1 12 0v3" fill="none" stroke="#a3111f" stroke-width="7.5" stroke-linecap="round"/><path d="M7 42V13a6 6 0 0 1 12 0v3" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/><path d="M7 42V13a6 6 0 0 1 12 0v3" fill="none" stroke="#d8162b" stroke-width="5.5" stroke-dasharray="3 3"/></svg><h1 id="title">Advent Calendar</h1><svg class="cane r" viewBox="0 0 24 46" aria-hidden="true"><path d="M7 42V13a6 6 0 0 1 12 0v3" fill="none" stroke="#a3111f" stroke-width="7.5" stroke-linecap="round"/><path d="M7 42V13a6 6 0 0 1 12 0v3" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/><path d="M7 42V13a6 6 0 0 1 12 0v3" fill="none" stroke="#d8162b" stroke-width="5.5" stroke-dasharray="3 3"/></svg></div>
+      <div class="lights">
+        <button class="btn bulb" id="on">🎄 Lights on</button>
+        <button class="btn bulb night" id="off">🎄 Lights off</button>
+        <div class="state" id="state"></div>
+      </div>
     </div>
-    <div class="lights">
-      <span class="lbl">Christmas lights</span>
-      <button class="btn" id="on">Turn on</button>
-      <button class="btn off" id="off">Turn off</button>
-      <span class="state" id="state"></span>
-    </div>
+    <div class="right"><div class="lightbox" id="lightbox"><div class="wire"></div><div id="bulbs"></div><div class="count" id="count"></div></div></div>
   </div>
   <div class="grid" id="grid"></div>
   <div class="foot" id="foot"><a id="snowtoggle">Snow on/off</a> &nbsp;|&nbsp; <a id="reset">Close all doors</a></div>
@@ -87,78 +112,78 @@ var CHRISTMAS_MONTH = 12, CHRISTMAS_DAY = 25;
 
 /* Recipes: e = emoji, n = name, m = time and servings, i = ingredients, s = steps */
 var R = [
- {e:"\u2615",n:"Hot cocoa",m:"10 min \u2022 serves 2",
-  i:["2 cups milk","2 tbsp unsweetened cocoa powder","2 tbsp maple syrup","Pinch of salt","1/2 tsp vanilla extract"],
-  s:["Warm the milk in a saucepan over medium-low heat.","Whisk in the cocoa, maple syrup and salt until smooth.","Take off the heat and stir in the vanilla.","Pour into mugs."]},
- {e:"\uD83C\uDF4E",n:"Cinnamon baked apples",m:"35 min \u2022 serves 4",
-  i:["4 apples","2 tbsp butter","2 tbsp maple syrup","1 tsp cinnamon","1/4 cup chopped walnuts (optional)"],
-  s:["Heat the oven to 375\u00B0F (190\u00B0C).","Core the apples and set them in a baking dish.","Fill each with butter, walnuts, maple syrup and cinnamon.","Bake 30 minutes, until soft."]},
- {e:"\uD83C\uDF4A",n:"Spiced apple cider",m:"15 min \u2022 serves 4",
-  i:["4 cups apple cider (100% juice)","2 cinnamon sticks","4 whole cloves","1 orange, sliced"],
-  s:["Put everything in a pot.","Simmer on low for 10 minutes.","Ladle into mugs, leaving the spices behind."]},
- {e:"\uD83C\uDF30",n:"Rosemary maple nuts",m:"20 min \u2022 makes 2 cups",
-  i:["2 cups mixed raw nuts","2 tbsp melted butter","1 tbsp maple syrup","1 tbsp chopped fresh rosemary","1/2 tsp salt"],
-  s:["Heat the oven to 350\u00B0F (175\u00B0C).","Toss the nuts with the butter, maple syrup, rosemary and salt.","Spread on a tray and bake 12 to 15 minutes, stirring once.","Let cool; they crisp as they cool."]},
- {e:"\uD83C\uDF53",n:"Strawberry Santa hats",m:"10 min \u2022 makes 12",
+ {e:"🎅",n:"Strawberry Santa hats",m:"10 min • makes 12",
   i:["12 strawberries","1/2 cup heavy cream","1 tbsp maple syrup or honey"],
   s:["Whip the cream with the maple syrup until stiff peaks form.","Cut the green tops off the strawberries and stand each on its cut end.","Add a small dollop of cream on each tip for the pom-pom."]},
- {e:"\uD83C\uDF5E",n:"Cinnamon honey toast",m:"10 min \u2022 serves 2",
+ {e:"🍎",n:"Cinnamon baked apples",m:"35 min • serves 4",
+  i:["4 apples","2 tbsp butter","2 tbsp maple syrup","1 tsp cinnamon","1/4 cup chopped walnuts (optional)"],
+  s:["Heat the oven to 375°F (190°C).","Core the apples and set them in a baking dish.","Fill each with butter, walnuts, maple syrup and cinnamon.","Bake 30 minutes, until soft."]},
+ {e:"🍵",n:"Spiced apple cider",m:"15 min • serves 4",
+  i:["4 cups apple cider (100% juice)","2 cinnamon sticks","4 whole cloves","1 orange, sliced"],
+  s:["Put everything in a pot.","Simmer on low for 10 minutes.","Ladle into mugs, leaving the spices behind."]},
+ {e:"🌰",n:"Cinnamon maple nuts",m:"20 min • makes 2 cups",
+  i:["2 cups mixed raw nuts","2 tbsp melted butter","2 tbsp maple syrup","1 tsp cinnamon","1/2 tsp salt"],
+  s:["Heat the oven to 350°F (175°C).","Toss the nuts with the butter, maple syrup, cinnamon and salt.","Spread on a tray and bake 12 to 15 minutes, stirring once.","Let cool; they crisp as they cool."]},
+ {e:"🍞",n:"Cinnamon honey toast",m:"10 min • serves 2",
   i:["4 slices sourdough bread","3 tbsp soft butter","1 tbsp honey","1 tsp cinnamon"],
   s:["Mix the butter, honey and cinnamon.","Spread on the bread.","Toast under the broiler 2 to 3 minutes, until bubbly."]},
- {e:"\uD83C\uDF6F",n:"Gingerbread oatmeal",m:"10 min \u2022 serves 2",
+ {e:"🍌",n:"Banana nice cream",m:"5 min + freezing • serves 2",
+  i:["3 ripe bananas, sliced and frozen","2 tbsp milk","1/2 tsp vanilla extract","1 tbsp cocoa powder (optional)"],
+  s:["Freeze the banana slices for at least 2 hours.","Blend with the milk, vanilla and cocoa until creamy, scraping the sides.","Serve right away, or freeze 20 minutes for firmer scoops."]},
+ {e:"🍯",n:"Gingerbread oatmeal",m:"10 min • serves 2",
   i:["1 cup rolled oats","2 cups milk or water","1 tbsp molasses","1/2 tsp ground ginger","1/2 tsp cinnamon","Pinch of salt"],
   s:["Bring the milk to a simmer in a pot.","Stir in the oats, spices and salt.","Cook 5 minutes, stirring, then stir in the molasses."]},
- {e:"\uD83E\uDD55",n:"Honey roasted carrots",m:"30 min \u2022 serves 4",
-  i:["1 lb carrots, cut into sticks","2 tbsp olive oil","1 tbsp honey","1/2 tsp salt","Fresh thyme (optional)"],
-  s:["Heat the oven to 425\u00B0F (220\u00B0C).","Toss the carrots with the oil, honey and salt.","Roast 25 minutes, turning once, until golden."]},
- {e:"\uD83C\uDF52",n:"Cranberry orange sauce",m:"15 min \u2022 makes 2 cups",
-  i:["12 oz fresh cranberries","1/2 cup orange juice","1/3 cup maple syrup or honey","Zest of 1 orange"],
-  s:["Put everything in a saucepan.","Simmer over medium heat about 10 minutes, until the berries pop.","Cool; it thickens as it chills."]},
- {e:"\uD83E\uDD54",n:"Garlic butter mashed potatoes",m:"30 min \u2022 serves 4",
-  i:["2 lb potatoes, peeled and cubed","4 tbsp butter","1/2 cup warm milk","2 garlic cloves, minced","1 tsp salt"],
-  s:["Boil the potatoes in salted water 15 to 20 minutes, until tender.","Drain, then mash with the butter and garlic.","Stir in the warm milk a little at a time."]},
- {e:"\uD83C\uDF6B",n:"Chocolate pistachio bark",m:"20 min + chilling \u2022 serves 8",
+ {e:"🍫",n:"Chocolate pistachio bark",m:"20 min + chilling • serves 8",
   i:["8 oz dark chocolate","1/3 cup chopped pistachios","1/4 cup dried cranberries (no added oil)","Pinch of flaky salt"],
   s:["Melt the chocolate in a bowl over barely simmering water.","Spread on parchment paper about 1/4 inch thick.","Scatter the pistachios, cranberries and salt on top.","Chill 30 minutes, then break into pieces."]},
- {e:"\uD83C\uDF45",n:"Caprese tree skewers",m:"10 min \u2022 makes 24",
-  i:["24 cherry tomatoes","24 small mozzarella balls","24 fresh basil leaves","2 tbsp olive oil","Salt and pepper"],
-  s:["Thread a tomato, a folded basil leaf and a mozzarella ball onto each toothpick.","Arrange on a platter in a tree shape.","Drizzle with oil and season."]},
- {e:"\uD83C\uDF60",n:"Cinnamon sweet potatoes",m:"35 min \u2022 serves 4",
-  i:["2 sweet potatoes, cut into wedges","2 tbsp melted butter","1 tsp cinnamon","1/2 tsp salt"],
-  s:["Heat the oven to 425\u00B0F (220\u00B0C).","Toss the wedges with the butter, cinnamon and salt.","Roast 25 to 30 minutes, turning once."]},
- {e:"\uD83E\uDDC0",n:"Baked brie with honey and nuts",m:"20 min \u2022 serves 6",
-  i:["1 wheel brie (8 oz)","2 tbsp honey","1/4 cup chopped walnuts or pecans","A sprig of rosemary","Apple slices, to serve"],
-  s:["Heat the oven to 350\u00B0F (175\u00B0C).","Set the brie in a small baking dish and bake 12 to 15 minutes, until soft.","Top with honey, nuts and rosemary.","Serve with apple slices."]},
- {e:"\uD83C\uDF72",n:"Creamy tomato soup",m:"25 min \u2022 serves 4",
-  i:["1 can (28 oz) whole peeled tomatoes","2 tbsp butter","1 onion, chopped","2 cups chicken or vegetable broth","1/2 cup cream","Salt"],
-  s:["Cook the onion in the butter 5 minutes.","Add the tomatoes and broth; simmer 15 minutes.","Blend until smooth.","Stir in the cream and salt to taste."]},
- {e:"\uD83C\uDF68",n:"Pomegranate yogurt bark",m:"10 min + freezing \u2022 serves 6",
+ {e:"🍐",n:"Roasted cinnamon pears",m:"35 min • serves 4",
+  i:["4 ripe pears, halved and cored","2 tbsp butter","2 tbsp honey","1 tsp cinnamon"],
+  s:["Heat the oven to 375°F (190°C).","Set the pears cut side up in a baking dish. Put a small piece of butter in each hollow.","Drizzle with the honey and sprinkle with cinnamon.","Bake 25 to 30 minutes, until tender. Spoon the pan juices over the top."]},
+ {e:"🍿",n:"Cinnamon sugar popcorn",m:"10 min • serves 4",
+  i:["1/2 cup popcorn kernels","3 tbsp coconut oil","2 tbsp melted butter","2 tbsp sugar","1 tsp cinnamon","Pinch of salt"],
+  s:["Heat the coconut oil and 3 kernels in a large covered pot over medium heat.","When they pop, add the rest, cover, and shake until popping slows.","Toss the popcorn with the melted butter.","Mix the sugar, cinnamon and salt, then sprinkle over and toss."]},
+ {e:"🍨",n:"Pomegranate yogurt bark",m:"10 min + freezing • serves 6",
   i:["2 cups plain whole-milk yogurt","2 tbsp honey","1/3 cup pomegranate seeds","1/4 cup chopped pistachios"],
   s:["Stir the honey into the yogurt.","Spread on a parchment-lined tray.","Top with the pomegranate seeds and pistachios.","Freeze 2 hours, then break into pieces."]},
- {e:"\uD83E\uDD5C",n:"Peanut butter oat bites",m:"20 min \u2022 makes 12",
+ {e:"🍏",n:"Apple crisp",m:"50 min • serves 6",
+  i:["6 apples, sliced","1 tsp cinnamon","1 cup rolled oats","1/2 cup flour","1/2 cup brown sugar","1/2 cup cold butter, cubed"],
+  s:["Heat the oven to 350°F (175°C).","Toss the apples with the cinnamon in a baking dish.","Rub the oats, flour, sugar and butter together until crumbly, then spread over the apples.","Bake 35 to 40 minutes, until bubbly and golden."]},
+ {e:"🍓",n:"Chocolate-covered strawberries",m:"20 min + chilling • serves 6",
+  i:["1 lb strawberries, washed and dried well","6 oz dark chocolate","1 tsp coconut oil (optional)"],
+  s:["Melt the chocolate with the coconut oil in the microwave in 20-second bursts, stirring each time.","Hold each berry by the stem, dip it, and let the extra drip off.","Set on parchment paper and chill 15 minutes, until firm."]},
+ {e:"🍬",n:"Date cocoa truffles",m:"15 min • makes 12",
+  i:["1 cup pitted Medjool dates (about 10)","1/2 cup walnuts","3 tbsp unsweetened cocoa powder, plus more for rolling","Pinch of salt"],
+  s:["Pulse the walnuts in a food processor until crumbly.","Add the dates, cocoa and salt; process until it sticks together.","Roll into 12 balls, then roll in extra cocoa."]},
+ {e:"🥜",n:"Peanut butter oat bites",m:"20 min • makes 12",
   i:["1 cup rolled oats","1/2 cup natural peanut butter (peanuts and salt)","1/3 cup honey","1/4 cup chopped dark chocolate"],
   s:["Mix everything in a bowl.","Chill 15 minutes.","Roll into balls and keep in the fridge."]},
- {e:"\uD83C\uDF57",n:"Lemon garlic roast chicken",m:"1 hr 20 min \u2022 serves 4",
-  i:["1 whole chicken (about 4 lb)","2 tbsp soft butter","1 lemon, halved","4 garlic cloves","1 tbsp salt","Fresh rosemary or thyme"],
-  s:["Heat the oven to 425\u00B0F (220\u00B0C). Pat the chicken dry.","Rub with the butter and salt. Put the lemon, garlic and herbs inside.","Roast 60 to 75 minutes, until the thickest part reaches 165\u00B0F (74\u00B0C).","Rest 10 minutes before carving."]},
- {e:"\uD83E\uDD5B",n:"Cooked eggnog",m:"20 min + chilling \u2022 serves 4",
+ {e:"🍚",n:"Vanilla rice pudding",m:"40 min • serves 4",
+  i:["1/2 cup white rice","3 cups milk","1/4 cup maple syrup","1 tsp vanilla extract","1/2 tsp cinnamon","Pinch of salt"],
+  s:["Put the rice, milk, maple syrup and salt in a pot and bring to a simmer.","Cook on low, stirring often, about 30 minutes, until thick and creamy.","Stir in the vanilla and sprinkle with cinnamon."]},
+ {e:"🍊",n:"Chocolate-dipped orange slices",m:"15 min + chilling • serves 4",
+  i:["3 oranges, peeled and split into segments","4 oz dark chocolate","Pinch of flaky salt (optional)"],
+  s:["Pat the orange segments very dry.","Melt the chocolate and dip half of each segment.","Set on parchment paper, sprinkle with salt, and chill 15 minutes."]},
+ {e:"🥛",n:"Cooked eggnog",m:"20 min + chilling • serves 4",
   i:["3 cups milk","1 cup cream","4 egg yolks","1/3 cup maple syrup","1 tsp vanilla extract","1/2 tsp nutmeg"],
   s:["Whisk the yolks with the maple syrup.","Heat the milk and cream until steaming, then slowly whisk into the yolks.","Return to the pot; cook on low, stirring, about 5 minutes, until it coats a spoon.","Stir in the vanilla and nutmeg. Chill before serving."]},
- {e:"\uD83C\uDF3F",n:"Garlic parmesan green beans",m:"20 min \u2022 serves 4",
-  i:["1 lb green beans, trimmed","2 tbsp olive oil","2 garlic cloves, minced","1/4 cup grated Parmesan (from a block)","Salt"],
-  s:["Heat the oven to 425\u00B0F (220\u00B0C).","Toss the beans with the oil, garlic and salt.","Roast 12 to 15 minutes, then sprinkle with the Parmesan."]},
- {e:"\uD83C\uDF84",n:"Buttery shortbread",m:"40 min \u2022 makes 16",
+ {e:"🎄",n:"Buttery shortbread",m:"40 min • makes 16",
   i:["1 cup (2 sticks) soft butter","1/2 cup sugar","2 cups flour","1/4 tsp salt"],
-  s:["Heat the oven to 325\u00B0F (165\u00B0C).","Beat the butter and sugar, then mix in the flour and salt.","Press into a pan and score into 16 pieces.","Bake 25 to 30 minutes, until pale gold. Cut while warm."]},
- {e:"\u26C4",n:"Gingerbread cookies",m:"1 hr 30 min \u2022 makes 24",
-  i:["2 1/2 cups flour","1 tsp baking soda","1 tbsp ground ginger","1 tsp cinnamon","1/2 cup soft butter","1/2 cup brown sugar","1/2 cup molasses","1 egg"],
-  s:["Whisk the flour, baking soda and spices.","Beat the butter and sugar, then beat in the molasses and egg. Stir in the flour mix.","Chill the dough 1 hour.","Roll 1/4 inch thick, cut shapes, and bake at 350\u00B0F (175\u00B0C) for 8 to 10 minutes."]},
- {e:"\uD83C\uDF73",n:"Red and green egg muffins",m:"30 min \u2022 makes 6",
-  i:["8 eggs","1/4 cup milk","1/2 cup chopped spinach","1/2 cup diced red bell pepper","1/2 tsp salt","Butter, for the pan"],
-  s:["Heat the oven to 375\u00B0F (190\u00B0C) and butter a 6-cup muffin tin.","Whisk the eggs, milk and salt.","Divide the spinach and pepper among the cups, then pour in the eggs.","Bake 18 to 20 minutes, until set."]},
- {e:"\uD83C\uDF6A",n:"Oatmeal cookies for Santa",m:"25 min \u2022 makes 18",
+  s:["Heat the oven to 325°F (165°C).","Beat the butter and sugar, then mix in the flour and salt.","Press into a pan and score into 16 pieces.","Bake 25 to 30 minutes, until pale gold. Cut while warm."]},
+ {e:"🌾",n:"Oatmeal cookies",m:"25 min • makes 18",
   i:["1 cup rolled oats","1 cup flour","1/2 cup soft butter","1/2 cup brown sugar","1 egg","1/2 tsp baking soda","1/2 tsp cinnamon"],
-  s:["Heat the oven to 350\u00B0F (175\u00B0C).","Beat the butter and sugar, then beat in the egg.","Stir in the oats, flour, baking soda and cinnamon.","Drop spoonfuls on a lined tray and bake 10 to 12 minutes. Save two for Santa."]}
+  s:["Heat the oven to 350°F (175°C).","Beat the butter and sugar, then beat in the egg.","Stir in the oats, flour, baking soda and cinnamon.","Drop spoonfuls on a lined tray and bake 10 to 12 minutes."]},
+ {e:"⛄",n:"Gingerbread cookies",m:"1 hr 30 min • makes 24",
+  i:["2 1/2 cups flour","1 tsp baking soda","1 tbsp ground ginger","1 tsp cinnamon","1/2 cup soft butter","1/2 cup brown sugar","1/2 cup molasses","1 egg"],
+  s:["Whisk the flour, baking soda and spices.","Beat the butter and sugar, then beat in the molasses and egg. Stir in the flour mix.","Chill the dough 1 hour.","Roll 1/4 inch thick, cut shapes, and bake at 350°F (175°C) for 8 to 10 minutes."]},
+ {e:"🍪",n:"Chocolate chip cookies",m:"30 min • makes 18",
+  i:["1/2 cup (1 stick) soft butter","1/2 cup brown sugar","1/4 cup sugar","1 egg","1 tsp vanilla extract","1 1/4 cups flour","1/2 tsp baking soda","1/2 tsp salt","1 cup chopped dark chocolate"],
+  s:["Heat the oven to 350°F (175°C).","Beat the butter and both sugars, then beat in the egg and vanilla.","Stir in the flour, baking soda and salt, then the chocolate.","Drop spoonfuls on a lined tray and bake 10 to 12 minutes, until the edges are golden."]},
+ {e:"☕",n:"Hot cocoa",m:"10 min • serves 2",
+  i:["2 cups milk","2 tbsp unsweetened cocoa powder","2 tbsp maple syrup","Pinch of salt","1/2 tsp vanilla extract"],
+  s:["Warm the milk in a saucepan over medium-low heat.","Whisk in the cocoa, maple syrup and salt until smooth.","Take off the heat and stir in the vanilla.","Pour into mugs. Perfect with a warm cookie."]},
+ {e:"🌟",n:"Christmas Eve cinnamon rolls",m:"2 hr 15 min • makes 9",
+  i:["3 cups flour","2 1/4 tsp instant yeast","1/4 cup sugar and 1 tsp salt","1 cup warm milk","1 egg","4 tbsp melted butter","Filling: 4 tbsp soft butter, 1/2 cup brown sugar, 1 tbsp cinnamon","Glaze: 1 cup powdered sugar, 2 tbsp milk"],
+  s:["Mix the flour, yeast, sugar, salt, milk, egg and melted butter. Knead 5 minutes, then let rise 1 hour.","Roll into a 12 x 16 inch rectangle. Spread with the soft butter, brown sugar and cinnamon, then roll up tightly and cut into 9 rolls.","Set in a buttered pan and let rise 30 minutes, or chill overnight and bake on Christmas morning.","Bake at 375°F (190°C) for 22 to 25 minutes. Mix the glaze and drizzle over the warm rolls."]}
 ];
 
 function $(id){return document.getElementById(id);}
@@ -181,12 +206,12 @@ function updateCount(){
   var xmas = new Date(now.getFullYear(), CHRISTMAS_MONTH-1, CHRISTMAS_DAY);
   var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   var days = Math.round((xmas - today)/86400000);
-  var s;
-  if(days>1){s=days+" days until Christmas";}
-  else if(days===1){s="Christmas is tomorrow!";}
-  else if(days===0){s="Merry Christmas!";}
-  else{s="Hope you had a merry Christmas";}
-  $("count").textContent = s;
+  var h;
+  if(days>1){h='<div class="big">'+days+'</div><div class="lab">days until Christmas</div>';}
+  else if(days===1){h='<div class="big">1</div><div class="lab">day until Christmas</div>';}
+  else if(days===0){h='<div class="big words">Merry Christmas!</div>';}
+  else{h='<div class="lab">Hope you had a merry Christmas</div>';}
+  $("count").innerHTML = h;
 }
 
 function sendHook(evt, label){
@@ -199,12 +224,43 @@ function sendHook(evt, label){
   var d = new Date();
   var hh = d.getHours()%12||12, mm = (d.getMinutes()<10?"0":"")+d.getMinutes();
   var st = "Sent: lights " + label + " at " + hh + ":" + mm;
-  $("state").textContent = st; store("advent_state", st);
+  $("state").textContent = st; store("advent_state", st); setLit(label);
   toast("Lights " + label + " signal sent");
+}
+
+function setLit(which){
+  $("on").className="btn bulb"+(which==="on"?" lit":"");
+  $("off").className="btn bulb night"+(which==="off"?" lit":"");
+  store("advent_lit", which);
+}
+
+/* Christmas light bulbs around the countdown: red, green, blue, purple, orange */
+var BULB=[["255,59,59","179,13,13"],["46,232,106","15,154,58"],["61,139,255","22,80,196"],["180,92,255","109,36,194"],["255,154,31","196,95,0"]];
+function buildLights(){
+  var box=$("lightbox"), host=$("bulbs");
+  if(!box||!host){return;}
+  var w=box.offsetWidth, h=box.offsetHeight, vm=Math.min(window.innerWidth,window.innerHeight)/100;
+  var ins=3.4*vm, gap=5.2*vm, html="", k=0;
+  function edge(ax,ay,bx,by,rot){
+    var len=Math.sqrt((bx-ax)*(bx-ax)+(by-ay)*(by-ay)), n=Math.max(2,Math.round(len/gap)), j, t, x, y, c, d;
+    for(j=0;j<n;j++){
+      t=(j+0.5)/n; x=ax+(bx-ax)*t; y=ay+(by-ay)*t; c=BULB[k%5]; d=-((k*0.53)%2.6).toFixed(2);
+      html+='<span class="lamp" style="left:'+(x-0.9*vm).toFixed(1)+'px;top:'+y.toFixed(1)+'px;-webkit-transform:rotate('+rot+'deg);transform:rotate('+rot+'deg)">'+
+        '<b class="cap"></b><b class="glass" style="background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.9) 0,rgba(255,255,255,.25) 18%,rgb('+c[0]+') 42%,rgb('+c[1]+') 100%);'+
+        'box-shadow:0 0 '+(1.2*vm).toFixed(1)+'px '+(0.25*vm).toFixed(1)+'px rgba('+c[0]+',.75);-webkit-animation-delay:'+d+'s;animation-delay:'+d+'s"></b></span>';
+      k++;
+    }
+  }
+  edge(ins,ins,w-ins,ins,180);
+  edge(w-ins,ins,w-ins,h-ins,-90);
+  edge(w-ins,h-ins,ins,h-ins,0);
+  edge(ins,h-ins,ins,ins,90);
+  host.innerHTML=html;
 }
 
 /* Size the doors so all 24 fit on one screen without scrolling */
 function layout(){
+  buildLights();
   var g=$("grid"), f=$("foot"), cells=g.getElementsByClassName("cell"), i;
   var W=window.innerWidth, H=window.innerHeight;
   var cols = (W>H) ? 6 : 4, rows = 24/cols;
@@ -290,6 +346,7 @@ window.onorientationchange=function(){setTimeout(function(){size();layout();},30
 
 updateCount(); buildGrid();
 $("state").textContent = store("advent_state")||"";
+setLit(store("advent_lit")||"");
 initSnow(); tick();
 setTimeout(layout,300); setTimeout(layout,1200);
 </script>
