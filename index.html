@@ -9,41 +9,49 @@
 html,body{margin:0;padding:0;min-height:100%;background:#0c2620;color:#f4f7f5;font-family:"Trebuchet MS",Helvetica,Arial,sans-serif;-webkit-user-select:none;user-select:none}
 body{background:#0c2620 radial-gradient(ellipse at 50% 0%,#17463a 0%,#0c2620 70%) no-repeat fixed}
 #snow{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:0}
-#app{position:relative;z-index:1;max-width:1400px;margin:0 auto;padding:2.2vh 3vw 3vh}
-h1{font-family:Georgia,"Times New Roman",serif;font-weight:normal;font-size:5.2vmin;margin:0;letter-spacing:.02em;color:#f4f7f5}
+#app{position:relative;z-index:1;max-width:1500px;margin:0 auto;padding:1.4vh 2.4vw 1vh}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:normal;font-size:4.6vmin;margin:0;letter-spacing:.02em;color:#f4f7f5}
 .top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.count{font-size:2.6vmin;color:#d9a441;margin-top:.6vh}
-.lights{display:flex;align-items:center;background:rgba(0,0,0,.28);border:2px solid #d9a441;border-radius:14px;padding:1.2vmin 1.6vmin}
-.lights .lbl{font-size:2.3vmin;margin-right:1.6vmin;color:#f4f7f5}
-.lights .state{font-size:1.9vmin;color:#a9c4ba;margin-left:1.6vmin;min-width:14vmin}
-.btn{border:0;border-radius:10px;font-family:inherit;font-size:2.8vmin;font-weight:bold;padding:1.8vmin 3.4vmin;margin-right:1.2vmin;cursor:pointer;color:#0c2620;background:#d9a441}
+.count{font-size:2.3vmin;color:#d9a441;margin-top:.4vh}
+.lights{display:flex;align-items:center;background:rgba(0,0,0,.28);border:2px solid #d9a441;border-radius:14px;padding:1vmin 1.4vmin}
+.lights .lbl{font-size:2.1vmin;margin-right:1.4vmin;color:#f4f7f5}
+.lights .state{font-size:1.7vmin;color:#a9c4ba;margin-left:1.2vmin;min-width:12vmin}
+.btn{border:0;border-radius:10px;font-family:inherit;font-size:2.6vmin;font-weight:bold;padding:1.5vmin 3vmin;margin-right:1vmin;cursor:pointer;color:#0c2620;background:#d9a441}
 .btn.off{background:#3a5a50;color:#f4f7f5}
 .btn:active{-webkit-transform:scale(.96);transform:scale(.96)}
-.grid{display:flex;flex-wrap:wrap;margin:2.4vh -.7vmin 0}
-.cell{width:16.6666%;padding:.7vmin}
-@media (orientation:portrait){.cell{width:25%}}
-.door{position:relative;width:100%;padding-bottom:118%;border-radius:10px 10px 4px 4px;cursor:pointer;background:#b3202f;border:3px solid #7d1220;box-shadow:inset 0 0 0 4px rgba(255,255,255,.07)}
+.grid{display:flex;flex-wrap:wrap;margin:1.2vh -.6vmin 0;font-size:100px}
+.cell{width:16.6666%;height:150px;padding:.6vmin}
+.door{position:relative;width:100%;height:100%;border-radius:10px 10px 4px 4px;cursor:pointer;background:#b3202f;border:3px solid #7d1220;box-shadow:inset 0 0 0 4px rgba(255,255,255,.07)}
 .door.alt{background:#1f6b4f;border-color:#134632}
 .door .in{position:absolute;left:0;top:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.door .num{font-family:Georgia,"Times New Roman",serif;font-size:6.4vmin;color:#f1cf7d;line-height:1}
-.door .knob{position:absolute;right:12%;top:52%;width:1.5vmin;height:1.5vmin;border-radius:50%;background:#d9a441}
+.door .num{font-family:Georgia,"Times New Roman",serif;font-size:.46em;color:#f1cf7d;line-height:1}
+.door .knob{position:absolute;right:12%;top:54%;width:.1em;height:.1em;border-radius:50%;background:#d9a441}
 .door.locked{opacity:.38;cursor:default}
 .door.locked .num{color:#e8d9b0}
 .door.open{background:#f6e3a5 radial-gradient(circle at 50% 55%,#fff6d2 0%,#f1cf7d 75%);border-color:#d9a441}
-.door.open .num{font-size:3vmin;color:#7d1220;position:absolute;left:8%;top:6%}
-.door.open .em{font-size:7vmin;line-height:1}
+.door.open .num{font-size:.24em;color:#7d1220;position:absolute;left:8%;top:5%}
+.door.open .em{font-size:.5em;line-height:1}
 .door.open .knob{display:none}
 .door.today{box-shadow:0 0 0 4px #f1cf7d,0 0 22px 6px rgba(241,207,125,.55)}
-#modal{display:none;position:fixed;left:0;top:0;right:0;bottom:0;z-index:5;background:rgba(5,20,16,.84);align-items:center;justify-content:center;padding:4vmin}
+#modal{display:none;position:fixed;left:0;top:0;right:0;bottom:0;z-index:5;background:rgba(5,20,16,.86);align-items:center;justify-content:center;padding:2.4vmin}
 #modal.show{display:flex}
-.card{max-width:780px;width:100%;background:#f6efdc;color:#2a1a14;border:6px solid #d9a441;border-radius:16px;padding:4vmin;text-align:center}
-.card .em{font-size:13vmin;line-height:1.1}
-.card .day{font-size:2.4vmin;color:#7d1220;margin-top:1vmin}
-.card h2{font-family:Georgia,"Times New Roman",serif;font-weight:normal;font-size:5vmin;margin:1vmin 0 1.4vmin;color:#7d1220}
-.card p{font-size:3.4vmin;line-height:1.4;margin:0 auto 3vmin;max-width:34ch}
-.card .btn{margin:0;background:#b3202f;color:#f6efdc}
+.card{position:relative;max-width:1150px;width:100%;max-height:94vh;overflow:auto;-webkit-overflow-scrolling:touch;background:#f6efdc;color:#2a1a14;border:6px solid #d9a441;border-radius:16px;padding:3vmin 3.4vmin}
+.card .x{position:absolute;right:1.6vmin;top:1.6vmin;margin:0;padding:1.1vmin 2.4vmin;font-size:2.4vmin;background:#b3202f;color:#f6efdc}
+.rh{display:flex;align-items:center;padding-right:16vmin}
+.rh .em{font-size:9vmin;line-height:1;margin-right:2vmin}
+.rh .day{font-size:2.1vmin;color:#7d1220}
+.rh h2{font-family:Georgia,"Times New Roman",serif;font-weight:normal;font-size:4.6vmin;margin:.2vmin 0;color:#7d1220}
+.rh .meta{font-size:2.3vmin;color:#5a4a40}
+.cols{display:flex;flex-wrap:wrap;margin-top:2vmin}
+.col{width:42%;padding-right:2.4vmin}
+.col.wide{width:58%;padding-right:0}
+@media (orientation:portrait){.col,.col.wide{width:100%;padding-right:0}}
+.card h3{font-size:2.5vmin;margin:0 0 .8vmin;color:#1f6b4f}
+.card ul,.card ol{margin:0 0 1.6vmin;padding-left:3.4vmin;font-size:2.55vmin;line-height:1.38}
+.card li{margin-bottom:.6vmin}
+.card .tip{font-size:2.1vmin;color:#5a4a40;margin:0}
 #toast{position:fixed;left:50%;bottom:4vh;-webkit-transform:translateX(-50%);transform:translateX(-50%);z-index:9;background:#f6efdc;color:#2a1a14;font-size:2.4vmin;padding:1.4vmin 2.6vmin;border-radius:30px;display:none;max-width:90%;text-align:center}
-.foot{margin-top:3vh;font-size:1.8vmin;color:#7fa093;text-align:center}
+.foot{margin-top:1vh;font-size:1.7vmin;color:#7fa093;text-align:center}
 .foot a{color:#a9c4ba;text-decoration:underline;cursor:pointer}
 </style>
 </head>
@@ -63,46 +71,94 @@ h1{font-family:Georgia,"Times New Roman",serif;font-weight:normal;font-size:5.2v
     </div>
   </div>
   <div class="grid" id="grid"></div>
-  <div class="foot"><a id="snowtoggle">Snow on/off</a> &nbsp;|&nbsp; <a id="reset">Close all doors</a></div>
+  <div class="foot" id="foot"><a id="snowtoggle">Snow on/off</a> &nbsp;|&nbsp; <a id="reset">Close all doors</a></div>
 </div>
 <div id="modal"><div class="card" id="card"></div></div>
 <div id="toast"></div>
 
 <script>
 /* ============ SETTINGS: edit these ============ */
-// Your IFTTT Webhooks URL. Keep {event} where it is; paste your key in place of YOUR_KEY_HERE.
 var WEBHOOK_URL = "https://maker.ifttt.com/trigger/{event}/with/key/v2.c7Phta_mkqQs32dryKzmpH";
-var EVENT_ON  = "christmas_lights_on";   // name of your "lights on" applet event
-var EVENT_OFF = "christmas_lights_off";  // name of your "lights off" applet event
+var EVENT_ON  = "christmas_lights_on";
+var EVENT_OFF = "christmas_lights_off";
 var AUTO_LIGHTS_ON_DOOR = false;         // true = opening a new door also turns the lights on
 var CHRISTMAS_MONTH = 12, CHRISTMAS_DAY = 25;
 /* ============================================== */
 
-var SURPRISES = [
- {e:"\uD83C\uDF85",t:"Joke",b:"Why did Santa go to music school? To improve his wrapping skills."},
- {e:"\uD83C\uDF84",t:"Fun fact",b:"The first artificial Christmas trees were made from goose feathers dyed green."},
- {e:"\uD83C\uDFC6",t:"Family vote",b:"Everyone names one Christmas tradition they love. Vote for the favorite."},
- {e:"\u26C4",t:"Joke",b:"What is a snowman's favorite breakfast? Frosted Flakes."},
- {e:"\uD83E\uDD8C",t:"Fun fact",b:"Rudolph first appeared in a 1939 story booklet made for a department store."},
- {e:"\u2615",t:"Cocoa night",b:"Make hot cocoa and pick one holiday movie to watch together."},
- {e:"\uD83E\uDDDD",t:"Joke",b:"What do elves learn in school? The elf-abet."},
- {e:"\uD83C\uDF3A",t:"Fun fact",b:"Poinsettias are native to Mexico. Their colorful 'petals' are actually leaves."},
- {e:"\uD83D\uDC8C",t:"Kindness",b:"Write a thank-you note to someone who helped you this year."},
- {e:"\u2702\uFE0F",t:"Joke",b:"Why did the Christmas tree go to the barber? It needed a trim."},
- {e:"\uD83D\uDCD6",t:"Fun fact",b:"In Iceland, people traditionally give books on Christmas Eve and read them that night."},
- {e:"\uD83D\uDCA1",t:"Light up",b:"Turn on the Christmas lights and take a family photo in front of them."},
- {e:"\uD83E\uDDDB",t:"Joke",b:"What do you get when you cross a snowman with a vampire? Frostbite."},
- {e:"\uD83C\uDF57",t:"Fun fact",b:"In Japan, a popular Christmas meal is fried chicken."},
- {e:"\uD83C\uDFD7\uFE0F",t:"Challenge",b:"Build the tallest tower you can from wrapping paper tubes and tape in 10 minutes."},
- {e:"\uD83E\uDD55",t:"Joke",b:"What did one snowman say to the other? Do you smell carrots?"},
- {e:"\uD83C\uDF32",t:"Fun fact",b:"Many Christmas trees take 7 to 10 years to grow big enough to sell."},
- {e:"\uD83C\uDFB6",t:"Playlist",b:"Everyone picks one favorite carol for tonight's playlist."},
- {e:"\uD83D\uDCC5",t:"Joke",b:"Why are advent calendars so hard to find? Their days are numbered."},
- {e:"\uD83C\uDF81",t:"Give back",b:"Choose a toy or some canned food to donate this week."},
- {e:"\uD83C\uDF19",t:"Fun fact",b:"Around December 21 is the winter solstice, the shortest day of the year in the northern hemisphere."},
- {e:"\uD83C\uDF6A",t:"Bake",b:"Decorate cookies tonight. Save the best one for Santa."},
- {e:"\uD83E\uDD8C",t:"Joke",b:"What do you call a reindeer with no eyes? No eye deer."},
- {e:"\uD83C\uDF1F",t:"Christmas Eve",b:"Set out cookies and carrots, turn on the tree lights, and get ready for Santa."}
+/* Recipes: e = emoji, n = name, m = time and servings, i = ingredients, s = steps */
+var R = [
+ {e:"\u2615",n:"Hot cocoa",m:"10 min \u2022 serves 2",
+  i:["2 cups milk","2 tbsp unsweetened cocoa powder","2 tbsp maple syrup","Pinch of salt","1/2 tsp vanilla extract"],
+  s:["Warm the milk in a saucepan over medium-low heat.","Whisk in the cocoa, maple syrup and salt until smooth.","Take off the heat and stir in the vanilla.","Pour into mugs."]},
+ {e:"\uD83C\uDF4E",n:"Cinnamon baked apples",m:"35 min \u2022 serves 4",
+  i:["4 apples","2 tbsp butter","2 tbsp maple syrup","1 tsp cinnamon","1/4 cup chopped walnuts (optional)"],
+  s:["Heat the oven to 375\u00B0F (190\u00B0C).","Core the apples and set them in a baking dish.","Fill each with butter, walnuts, maple syrup and cinnamon.","Bake 30 minutes, until soft."]},
+ {e:"\uD83C\uDF4A",n:"Spiced apple cider",m:"15 min \u2022 serves 4",
+  i:["4 cups apple cider (100% juice)","2 cinnamon sticks","4 whole cloves","1 orange, sliced"],
+  s:["Put everything in a pot.","Simmer on low for 10 minutes.","Ladle into mugs, leaving the spices behind."]},
+ {e:"\uD83C\uDF30",n:"Rosemary maple nuts",m:"20 min \u2022 makes 2 cups",
+  i:["2 cups mixed raw nuts","2 tbsp melted butter","1 tbsp maple syrup","1 tbsp chopped fresh rosemary","1/2 tsp salt"],
+  s:["Heat the oven to 350\u00B0F (175\u00B0C).","Toss the nuts with the butter, maple syrup, rosemary and salt.","Spread on a tray and bake 12 to 15 minutes, stirring once.","Let cool; they crisp as they cool."]},
+ {e:"\uD83C\uDF53",n:"Strawberry Santa hats",m:"10 min \u2022 makes 12",
+  i:["12 strawberries","1/2 cup heavy cream","1 tbsp maple syrup or honey"],
+  s:["Whip the cream with the maple syrup until stiff peaks form.","Cut the green tops off the strawberries and stand each on its cut end.","Add a small dollop of cream on each tip for the pom-pom."]},
+ {e:"\uD83C\uDF5E",n:"Cinnamon honey toast",m:"10 min \u2022 serves 2",
+  i:["4 slices sourdough bread","3 tbsp soft butter","1 tbsp honey","1 tsp cinnamon"],
+  s:["Mix the butter, honey and cinnamon.","Spread on the bread.","Toast under the broiler 2 to 3 minutes, until bubbly."]},
+ {e:"\uD83C\uDF6F",n:"Gingerbread oatmeal",m:"10 min \u2022 serves 2",
+  i:["1 cup rolled oats","2 cups milk or water","1 tbsp molasses","1/2 tsp ground ginger","1/2 tsp cinnamon","Pinch of salt"],
+  s:["Bring the milk to a simmer in a pot.","Stir in the oats, spices and salt.","Cook 5 minutes, stirring, then stir in the molasses."]},
+ {e:"\uD83E\uDD55",n:"Honey roasted carrots",m:"30 min \u2022 serves 4",
+  i:["1 lb carrots, cut into sticks","2 tbsp olive oil","1 tbsp honey","1/2 tsp salt","Fresh thyme (optional)"],
+  s:["Heat the oven to 425\u00B0F (220\u00B0C).","Toss the carrots with the oil, honey and salt.","Roast 25 minutes, turning once, until golden."]},
+ {e:"\uD83C\uDF52",n:"Cranberry orange sauce",m:"15 min \u2022 makes 2 cups",
+  i:["12 oz fresh cranberries","1/2 cup orange juice","1/3 cup maple syrup or honey","Zest of 1 orange"],
+  s:["Put everything in a saucepan.","Simmer over medium heat about 10 minutes, until the berries pop.","Cool; it thickens as it chills."]},
+ {e:"\uD83E\uDD54",n:"Garlic butter mashed potatoes",m:"30 min \u2022 serves 4",
+  i:["2 lb potatoes, peeled and cubed","4 tbsp butter","1/2 cup warm milk","2 garlic cloves, minced","1 tsp salt"],
+  s:["Boil the potatoes in salted water 15 to 20 minutes, until tender.","Drain, then mash with the butter and garlic.","Stir in the warm milk a little at a time."]},
+ {e:"\uD83C\uDF6B",n:"Chocolate pistachio bark",m:"20 min + chilling \u2022 serves 8",
+  i:["8 oz dark chocolate","1/3 cup chopped pistachios","1/4 cup dried cranberries (no added oil)","Pinch of flaky salt"],
+  s:["Melt the chocolate in a bowl over barely simmering water.","Spread on parchment paper about 1/4 inch thick.","Scatter the pistachios, cranberries and salt on top.","Chill 30 minutes, then break into pieces."]},
+ {e:"\uD83C\uDF45",n:"Caprese tree skewers",m:"10 min \u2022 makes 24",
+  i:["24 cherry tomatoes","24 small mozzarella balls","24 fresh basil leaves","2 tbsp olive oil","Salt and pepper"],
+  s:["Thread a tomato, a folded basil leaf and a mozzarella ball onto each toothpick.","Arrange on a platter in a tree shape.","Drizzle with oil and season."]},
+ {e:"\uD83C\uDF60",n:"Cinnamon sweet potatoes",m:"35 min \u2022 serves 4",
+  i:["2 sweet potatoes, cut into wedges","2 tbsp melted butter","1 tsp cinnamon","1/2 tsp salt"],
+  s:["Heat the oven to 425\u00B0F (220\u00B0C).","Toss the wedges with the butter, cinnamon and salt.","Roast 25 to 30 minutes, turning once."]},
+ {e:"\uD83E\uDDC0",n:"Baked brie with honey and nuts",m:"20 min \u2022 serves 6",
+  i:["1 wheel brie (8 oz)","2 tbsp honey","1/4 cup chopped walnuts or pecans","A sprig of rosemary","Apple slices, to serve"],
+  s:["Heat the oven to 350\u00B0F (175\u00B0C).","Set the brie in a small baking dish and bake 12 to 15 minutes, until soft.","Top with honey, nuts and rosemary.","Serve with apple slices."]},
+ {e:"\uD83C\uDF72",n:"Creamy tomato soup",m:"25 min \u2022 serves 4",
+  i:["1 can (28 oz) whole peeled tomatoes","2 tbsp butter","1 onion, chopped","2 cups chicken or vegetable broth","1/2 cup cream","Salt"],
+  s:["Cook the onion in the butter 5 minutes.","Add the tomatoes and broth; simmer 15 minutes.","Blend until smooth.","Stir in the cream and salt to taste."]},
+ {e:"\uD83C\uDF68",n:"Pomegranate yogurt bark",m:"10 min + freezing \u2022 serves 6",
+  i:["2 cups plain whole-milk yogurt","2 tbsp honey","1/3 cup pomegranate seeds","1/4 cup chopped pistachios"],
+  s:["Stir the honey into the yogurt.","Spread on a parchment-lined tray.","Top with the pomegranate seeds and pistachios.","Freeze 2 hours, then break into pieces."]},
+ {e:"\uD83E\uDD5C",n:"Peanut butter oat bites",m:"20 min \u2022 makes 12",
+  i:["1 cup rolled oats","1/2 cup natural peanut butter (peanuts and salt)","1/3 cup honey","1/4 cup chopped dark chocolate"],
+  s:["Mix everything in a bowl.","Chill 15 minutes.","Roll into balls and keep in the fridge."]},
+ {e:"\uD83C\uDF57",n:"Lemon garlic roast chicken",m:"1 hr 20 min \u2022 serves 4",
+  i:["1 whole chicken (about 4 lb)","2 tbsp soft butter","1 lemon, halved","4 garlic cloves","1 tbsp salt","Fresh rosemary or thyme"],
+  s:["Heat the oven to 425\u00B0F (220\u00B0C). Pat the chicken dry.","Rub with the butter and salt. Put the lemon, garlic and herbs inside.","Roast 60 to 75 minutes, until the thickest part reaches 165\u00B0F (74\u00B0C).","Rest 10 minutes before carving."]},
+ {e:"\uD83E\uDD5B",n:"Cooked eggnog",m:"20 min + chilling \u2022 serves 4",
+  i:["3 cups milk","1 cup cream","4 egg yolks","1/3 cup maple syrup","1 tsp vanilla extract","1/2 tsp nutmeg"],
+  s:["Whisk the yolks with the maple syrup.","Heat the milk and cream until steaming, then slowly whisk into the yolks.","Return to the pot; cook on low, stirring, about 5 minutes, until it coats a spoon.","Stir in the vanilla and nutmeg. Chill before serving."]},
+ {e:"\uD83C\uDF3F",n:"Garlic parmesan green beans",m:"20 min \u2022 serves 4",
+  i:["1 lb green beans, trimmed","2 tbsp olive oil","2 garlic cloves, minced","1/4 cup grated Parmesan (from a block)","Salt"],
+  s:["Heat the oven to 425\u00B0F (220\u00B0C).","Toss the beans with the oil, garlic and salt.","Roast 12 to 15 minutes, then sprinkle with the Parmesan."]},
+ {e:"\uD83C\uDF84",n:"Buttery shortbread",m:"40 min \u2022 makes 16",
+  i:["1 cup (2 sticks) soft butter","1/2 cup sugar","2 cups flour","1/4 tsp salt"],
+  s:["Heat the oven to 325\u00B0F (165\u00B0C).","Beat the butter and sugar, then mix in the flour and salt.","Press into a pan and score into 16 pieces.","Bake 25 to 30 minutes, until pale gold. Cut while warm."]},
+ {e:"\u26C4",n:"Gingerbread cookies",m:"1 hr 30 min \u2022 makes 24",
+  i:["2 1/2 cups flour","1 tsp baking soda","1 tbsp ground ginger","1 tsp cinnamon","1/2 cup soft butter","1/2 cup brown sugar","1/2 cup molasses","1 egg"],
+  s:["Whisk the flour, baking soda and spices.","Beat the butter and sugar, then beat in the molasses and egg. Stir in the flour mix.","Chill the dough 1 hour.","Roll 1/4 inch thick, cut shapes, and bake at 350\u00B0F (175\u00B0C) for 8 to 10 minutes."]},
+ {e:"\uD83C\uDF73",n:"Red and green egg muffins",m:"30 min \u2022 makes 6",
+  i:["8 eggs","1/4 cup milk","1/2 cup chopped spinach","1/2 cup diced red bell pepper","1/2 tsp salt","Butter, for the pan"],
+  s:["Heat the oven to 375\u00B0F (190\u00B0C) and butter a 6-cup muffin tin.","Whisk the eggs, milk and salt.","Divide the spinach and pepper among the cups, then pour in the eggs.","Bake 18 to 20 minutes, until set."]},
+ {e:"\uD83C\uDF6A",n:"Oatmeal cookies for Santa",m:"25 min \u2022 makes 18",
+  i:["1 cup rolled oats","1 cup flour","1/2 cup soft butter","1/2 cup brown sugar","1 egg","1/2 tsp baking soda","1/2 tsp cinnamon"],
+  s:["Heat the oven to 350\u00B0F (175\u00B0C).","Beat the butter and sugar, then beat in the egg.","Stir in the oats, flour, baking soda and cinnamon.","Drop spoonfuls on a lined tray and bake 10 to 12 minutes. Save two for Santa."]}
 ];
 
 function $(id){return document.getElementById(id);}
@@ -147,23 +203,49 @@ function sendHook(evt, label){
   toast("Lights " + label + " signal sent");
 }
 
+/* Size the doors so all 24 fit on one screen without scrolling */
+function layout(){
+  var g=$("grid"), f=$("foot"), cells=g.getElementsByClassName("cell"), i;
+  var W=window.innerWidth, H=window.innerHeight;
+  var cols = (W>H) ? 6 : 4, rows = 24/cols;
+  var top = g.getBoundingClientRect().top + (window.pageYOffset||0);
+  var reserve = f.offsetHeight + H*0.045;
+  var cellH = Math.max(50, Math.floor((H - top - reserve)/rows));
+  var cellW = Math.floor(g.offsetWidth/cols);
+  for(i=0;i<cells.length;i++){
+    cells[i].style.width=(100/cols)+"%";
+    cells[i].style.height=cellH+"px";
+  }
+  g.style.fontSize=Math.min(cellH,cellW)+"px";
+}
+
 function buildGrid(){
   var g=$("grid"), i, html="";
   for(i=1;i<=24;i++){
     var locked = i>unlocked, isOpen = !!opened[i];
     var cls = "door" + (i%2===0?" alt":"") + (locked?" locked":"") + (isOpen?" open":"") + (i===todayNum?" today":"");
     html += '<div class="cell"><div class="'+cls+'" data-d="'+i+'"><div class="in">'+
-      (isOpen ? '<span class="num">'+i+'</span><span class="em">'+SURPRISES[i-1].e+'</span>'
+      (isOpen ? '<span class="num">'+i+'</span><span class="em">'+R[i-1].e+'</span>'
               : '<span class="num">'+i+'</span><span class="knob"></span>')+
       '</div></div></div>';
   }
   g.innerHTML = html;
+  layout();
+}
+
+function list(tag, arr){
+  var h="<"+tag+">", i;
+  for(i=0;i<arr.length;i++){h+="<li>"+arr[i]+"</li>";}
+  return h+"</"+tag+">";
 }
 
 function showDoor(n){
-  var s=SURPRISES[n-1];
-  $("card").innerHTML = '<div class="em">'+s.e+'</div><div class="day">December '+n+' \u2022 '+s.t+'</div>'+
-    '<h2>'+(n===24?"Christmas Eve":"Today's surprise")+'</h2><p>'+s.b+'</p><button class="btn" id="close">Close</button>';
+  var r=R[n-1];
+  $("card").innerHTML =
+    '<button class="btn x" id="close">Close</button>'+
+    '<div class="rh"><div class="em">'+r.e+'</div><div><div class="day">December '+n+'</div><h2>'+r.n+'</h2><div class="meta">'+r.m+'</div></div></div>'+
+    '<div class="cols"><div class="col"><h3>Ingredients</h3>'+list("ul",r.i)+'</div>'+
+    '<div class="col wide"><h3>Steps</h3>'+list("ol",r.s)+'</div></div>';
   $("modal").className="show";
   $("close").onclick=function(){$("modal").className="";};
 }
@@ -203,11 +285,13 @@ function tick(){
   (window.requestAnimationFrame||function(c){setTimeout(c,40);})(tick);
 }
 $("snowtoggle").onclick=function(){snowOn=!snowOn;store("advent_snow",snowOn?"on":"off");};
-window.onresize=size;
+window.onresize=function(){size();layout();};
+window.onorientationchange=function(){setTimeout(function(){size();layout();},300);};
 
 updateCount(); buildGrid();
 $("state").textContent = store("advent_state")||"";
 initSnow(); tick();
+setTimeout(layout,300); setTimeout(layout,1200);
 </script>
 </body>
 </html>
