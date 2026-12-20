@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Advent Calendar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;min-height:100%;background:#0c2620;color:#f4f7f5;font-family:"Trebuchet MS",Helvetica,Arial,sans-serif;-webkit-user-select:none;user-select:none}
+body{background:#0c2620 radial-gradient(ellipse at 50% 0%,#17463a 0%,#0c2620 70%) no-repeat fixed}
+#snow{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#app{position:relative;z-index:1;max-width:1400px;margin:0 auto;padding:2.2vh 3vw 3vh}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:normal;font-size:5.2vmin;margin:0;letter-spacing:.02em;color:#f4f7f5}
+.top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.count{font-size:2.6vmin;color:#d9a441;margin-top:.6vh}
+.lights{display:flex;align-items:center;background:rgba(0,0,0,.28);border:2px solid #d9a441;border-radius:14px;padding:1.2vmin 1.6vmin}
+.lights .lbl{font-size:2.3vmin;margin-right:1.6vmin;color:#f4f7f5}
+.lights .state{font-size:1.9vmin;color:#a9c4ba;margin-left:1.6vmin;min-width:14vmin}
+.btn{border:0;border-radius:10px;font-family:inherit;font-size:2.8vmin;font-weight:bold;padding:1.8vmin 3.4vmin;margin-right:1.2vmin;cursor:pointer;color:#0c2620;background:#d9a441}
+.btn.off{background:#3a5a50;color:#f4f7f5}
+.btn:active{-webkit-transform:scale(.96);transform:scale(.96)}
+.grid{display:flex;flex-wrap:wrap;margin:2.4vh -.7vmin 0}
+.cell{width:16.6666%;padding:.7vmin}
+@media (orientation:portrait){.cell{width:25%}}
+.door{position:relative;width:100%;padding-bottom:118%;border-radius:10px 10px 4px 4px;cursor:pointer;background:#b3202f;border:3px solid #7d1220;box-shadow:inset 0 0 0 4px rgba(255,255,255,.07)}
+.door.alt{background:#1f6b4f;border-color:#134632}
+.door .in{position:absolute;left:0;top:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.door .num{font-family:Georgia,"Times New Roman",serif;font-size:6.4vmin;color:#f1cf7d;line-height:1}
+.door .knob{position:absolute;right:12%;top:52%;width:1.5vmin;height:1.5vmin;border-radius:50%;background:#d9a441}
+.door.locked{opacity:.38;cursor:default}
+.door.locked .num{color:#e8d9b0}
+.door.open{background:#f6e3a5 radial-gradient(circle at 50% 55%,#fff6d2 0%,#f1cf7d 75%);border-color:#d9a441}
+.door.open .num{font-size:3vmin;color:#7d1220;position:absolute;left:8%;top:6%}
+.door.open .em{font-size:7vmin;line-height:1}
+.door.open .knob{display:none}
+.door.today{box-shadow:0 0 0 4px #f1cf7d,0 0 22px 6px rgba(241,207,125,.55)}
+#modal{display:none;position:fixed;left:0;top:0;right:0;bottom:0;z-index:5;background:rgba(5,20,16,.84);align-items:center;justify-content:center;padding:4vmin}
+#modal.show{display:flex}
+.card{max-width:780px;width:100%;background:#f6efdc;color:#2a1a14;border:6px solid #d9a441;border-radius:16px;padding:4vmin;text-align:center}
+.card .em{font-size:13vmin;line-height:1.1}
+.card .day{font-size:2.4vmin;color:#7d1220;margin-top:1vmin}
+.card h2{font-family:Georgia,"Times New Roman",serif;font-weight:normal;font-size:5vmin;margin:1vmin 0 1.4vmin;color:#7d1220}
+.card p{font-size:3.4vmin;line-height:1.4;margin:0 auto 3vmin;max-width:34ch}
+.card .btn{margin:0;background:#b3202f;color:#f6efdc}
+#toast{position:fixed;left:50%;bottom:4vh;-webkit-transform:translateX(-50%);transform:translateX(-50%);z-index:9;background:#f6efdc;color:#2a1a14;font-size:2.4vmin;padding:1.4vmin 2.6vmin;border-radius:30px;display:none;max-width:90%;text-align:center}
+.foot{margin-top:3vh;font-size:1.8vmin;color:#7fa093;text-align:center}
+.foot a{color:#a9c4ba;text-decoration:underline;cursor:pointer}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div id="app">
+  <div class="top">
+    <div>
+      <h1>Advent Calendar</h1>
+      <div class="count" id="count"></div>
+    </div>
+    <div class="lights">
+      <span class="lbl">Christmas lights</span>
+      <button class="btn" id="on">Turn on</button>
+      <button class="btn off" id="off">Turn off</button>
+      <span class="state" id="state"></span>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="foot"><a id="snowtoggle">Snow on/off</a> &nbsp;|&nbsp; <a id="reset">Close all doors</a></div>
+</div>
+<div id="modal"><div class="card" id="card"></div></div>
+<div id="toast"></div>
+
+<script>
+/* ============ SETTINGS: edit these ============ */
+// Your IFTTT Webhooks URL. Keep {event} where it is; paste your key in place of YOUR_KEY_HERE.
+var WEBHOOK_URL = "https://maker.ifttt.com/trigger/{event}/with/key/v2.c7Phta_mkqQs32dryKzmpH";
+var EVENT_ON  = "christmas_lights_on";   // name of your "lights on" applet event
+var EVENT_OFF = "christmas_lights_off";  // name of your "lights off" applet event
+var AUTO_LIGHTS_ON_DOOR = false;         // true = opening a new door also turns the lights on
+var CHRISTMAS_MONTH = 12, CHRISTMAS_DAY = 25;
+/* ============================================== */
+
+var SURPRISES = [
+ {e:"\uD83C\uDF85",t:"Joke",b:"Why did Santa go to music school? To improve his wrapping skills."},
+ {e:"\uD83C\uDF84",t:"Fun fact",b:"The first artificial Christmas trees were made from goose feathers dyed green."},
+ {e:"\uD83C\uDFC6",t:"Family vote",b:"Everyone names one Christmas tradition they love. Vote for the favorite."},
+ {e:"\u26C4",t:"Joke",b:"What is a snowman's favorite breakfast? Frosted Flakes."},
+ {e:"\uD83E\uDD8C",t:"Fun fact",b:"Rudolph first appeared in a 1939 story booklet made for a department store."},
+ {e:"\u2615",t:"Cocoa night",b:"Make hot cocoa and pick one holiday movie to watch together."},
+ {e:"\uD83E\uDDDD",t:"Joke",b:"What do elves learn in school? The elf-abet."},
+ {e:"\uD83C\uDF3A",t:"Fun fact",b:"Poinsettias are native to Mexico. Their colorful 'petals' are actually leaves."},
+ {e:"\uD83D\uDC8C",t:"Kindness",b:"Write a thank-you note to someone who helped you this year."},
+ {e:"\u2702\uFE0F",t:"Joke",b:"Why did the Christmas tree go to the barber? It needed a trim."},
+ {e:"\uD83D\uDCD6",t:"Fun fact",b:"In Iceland, people traditionally give books on Christmas Eve and read them that night."},
+ {e:"\uD83D\uDCA1",t:"Light up",b:"Turn on the Christmas lights and take a family photo in front of them."},
+ {e:"\uD83E\uDDDB",t:"Joke",b:"What do you get when you cross a snowman with a vampire? Frostbite."},
+ {e:"\uD83C\uDF57",t:"Fun fact",b:"In Japan, a popular Christmas meal is fried chicken."},
+ {e:"\uD83C\uDFD7\uFE0F",t:"Challenge",b:"Build the tallest tower you can from wrapping paper tubes and tape in 10 minutes."},
+ {e:"\uD83E\uDD55",t:"Joke",b:"What did one snowman say to the other? Do you smell carrots?"},
+ {e:"\uD83C\uDF32",t:"Fun fact",b:"Many Christmas trees take 7 to 10 years to grow big enough to sell."},
+ {e:"\uD83C\uDFB6",t:"Playlist",b:"Everyone picks one favorite carol for tonight's playlist."},
+ {e:"\uD83D\uDCC5",t:"Joke",b:"Why are advent calendars so hard to find? Their days are numbered."},
+ {e:"\uD83C\uDF81",t:"Give back",b:"Choose a toy or some canned food to donate this week."},
+ {e:"\uD83C\uDF19",t:"Fun fact",b:"Around December 21 is the winter solstice, the shortest day of the year in the northern hemisphere."},
+ {e:"\uD83C\uDF6A",t:"Bake",b:"Decorate cookies tonight. Save the best one for Santa."},
+ {e:"\uD83E\uDD8C",t:"Joke",b:"What do you call a reindeer with no eyes? No eye deer."},
+ {e:"\uD83C\uDF1F",t:"Christmas Eve",b:"Set out cookies and carrots, turn on the tree lights, and get ready for Santa."}
+];
+
+function $(id){return document.getElementById(id);}
+function store(k,v){try{if(v===undefined){return window.localStorage.getItem(k);}window.localStorage.setItem(k,v);}catch(e){return null;}}
+
+var now = new Date();
+var testMode = /[?&]test/.test(location.search);
+var unlocked = (now.getMonth()===11) ? now.getDate() : 0;
+if(testMode){unlocked = 24;}
+var todayNum = (now.getMonth()===11 && now.getDate()<=24) ? now.getDate() : 0;
+var opened = {};
+try{opened = JSON.parse(store("advent_open")||"{}");}catch(e){opened = {};}
+
+function toast(msg){
+  var t=$("toast"); t.textContent=msg; t.style.display="block";
+  clearTimeout(toast.h); toast.h=setTimeout(function(){t.style.display="none";},3200);
+}
+
+function updateCount(){
+  var xmas = new Date(now.getFullYear(), CHRISTMAS_MONTH-1, CHRISTMAS_DAY);
+  var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var days = Math.round((xmas - today)/86400000);
+  var s;
+  if(days>1){s=days+" days until Christmas";}
+  else if(days===1){s="Christmas is tomorrow!";}
+  else if(days===0){s="Merry Christmas!";}
+  else{s="Hope you had a merry Christmas";}
+  $("count").textContent = s;
+}
+
+function sendHook(evt, label){
+  if(WEBHOOK_URL.indexOf("YOUR_KEY_HERE")>-1){
+    toast("Add your IFTTT key at the top of the page's code to control the lights.");
+    return;
+  }
+  var img = new Image();
+  img.src = WEBHOOK_URL.replace("{event}", evt) + "?t=" + (new Date().getTime());
+  var d = new Date();
+  var hh = d.getHours()%12||12, mm = (d.getMinutes()<10?"0":"")+d.getMinutes();
+  var st = "Sent: lights " + label + " at " + hh + ":" + mm;
+  $("state").textContent = st; store("advent_state", st);
+  toast("Lights " + label + " signal sent");
+}
+
+function buildGrid(){
+  var g=$("grid"), i, html="";
+  for(i=1;i<=24;i++){
+    var locked = i>unlocked, isOpen = !!opened[i];
+    var cls = "door" + (i%2===0?" alt":"") + (locked?" locked":"") + (isOpen?" open":"") + (i===todayNum?" today":"");
+    html += '<div class="cell"><div class="'+cls+'" data-d="'+i+'"><div class="in">'+
+      (isOpen ? '<span class="num">'+i+'</span><span class="em">'+SURPRISES[i-1].e+'</span>'
+              : '<span class="num">'+i+'</span><span class="knob"></span>')+
+      '</div></div></div>';
+  }
+  g.innerHTML = html;
+}
+
+function showDoor(n){
+  var s=SURPRISES[n-1];
+  $("card").innerHTML = '<div class="em">'+s.e+'</div><div class="day">December '+n+' \u2022 '+s.t+'</div>'+
+    '<h2>'+(n===24?"Christmas Eve":"Today's surprise")+'</h2><p>'+s.b+'</p><button class="btn" id="close">Close</button>';
+  $("modal").className="show";
+  $("close").onclick=function(){$("modal").className="";};
+}
+
+$("grid").onclick=function(ev){
+  var el=ev.target;
+  while(el && el!==this && !(el.getAttribute && el.getAttribute("data-d"))){el=el.parentNode;}
+  if(!el || el===this){return;}
+  var n=parseInt(el.getAttribute("data-d"),10);
+  if(n>unlocked){toast("Door "+n+" opens on December "+n);return;}
+  var first=!opened[n];
+  opened[n]=1; store("advent_open", JSON.stringify(opened));
+  buildGrid(); showDoor(n);
+  if(first && AUTO_LIGHTS_ON_DOOR){sendHook(EVENT_ON,"on");}
+};
+$("modal").onclick=function(ev){if(ev.target===this){this.className="";}};
+$("on").onclick=function(){sendHook(EVENT_ON,"on");};
+$("off").onclick=function(){sendHook(EVENT_OFF,"off");};
+$("reset").onclick=function(){opened={};store("advent_open","{}");buildGrid();toast("All doors closed");};
+
+/* snow */
+var snowOn = store("advent_snow")!=="off";
+var cv=$("snow"), cx=cv.getContext("2d"), flakes=[], W=0, H=0;
+function size(){W=cv.width=window.innerWidth;H=cv.height=window.innerHeight;}
+function mk(){return {x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*3,s:.4+Math.random()*1.1,d:Math.random()*6};}
+function initSnow(){size();flakes=[];for(var i=0;i<70;i++){flakes.push(mk());}}
+function tick(){
+  cx.clearRect(0,0,W,H);
+  if(snowOn){
+    cx.fillStyle="rgba(255,255,255,.85)";
+    for(var i=0;i<flakes.length;i++){
+      var f=flakes[i]; f.y+=f.s; f.d+=.015; f.x+=Math.sin(f.d)*.5;
+      if(f.y>H+5){f.y=-5;f.x=Math.random()*W;}
+      cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.2832);cx.fill();
+    }
+  }
+  (window.requestAnimationFrame||function(c){setTimeout(c,40);})(tick);
+}
+$("snowtoggle").onclick=function(){snowOn=!snowOn;store("advent_snow",snowOn?"on":"off");};
+window.onresize=size;
+
+updateCount(); buildGrid();
+$("state").textContent = store("advent_state")||"";
+initSnow(); tick();
+</script>
+</body>
+</html>
